@@ -6,8 +6,11 @@ export default function App() {
   const [score, setScore] = useState(0);
   function handleClick(option: string) {
     if (option === questions[queNumber].answer) {
-      setQueNumber(queNumber + 1);
-      setScore(score + 1);
+      //queNumber and score in the updater function have access to the prev values of them so logic in here is a little confusing, it works for now will change later.
+      setQueNumber((queNumber) =>
+        queNumber === questions.length - 1 ? 0 : queNumber + 1
+      );
+      setScore((score) => (score === questions.length - 1 ? 0 : score + 1));
     } else {
       setScore(0);
       setQueNumber(0);
