@@ -1,32 +1,44 @@
+import { useState } from 'react';
+import questions from '../src/data';
+
 export default function App() {
+  const [queNumber, setQueNumber] = useState(0);
+  const [score, setScore] = useState(0);
+  function handleClick(option: string) {
+    if (option === questions[queNumber].answer) {
+      setQueNumber(queNumber + 1);
+      setScore(score + 1);
+    } else {
+      setScore(0);
+      setQueNumber(0);
+    }
+  }
+
   return (
     <section className="min-h-dvh p-4 w-full bg-blue-800/90 flex justify-center items-center">
       <div className="bg-white space-y-6 rounded-3xl  p-7">
         {/* header */}
         <div className="flex justify-between">
           <span className="text-blue-800/80 text-2xl font-bold">BasicQuiz</span>
-          <span>Score: 2</span>
+          <span>Score: {score}</span>
         </div>
 
         {/* que */}
-        <div className="bg-blue-800 text-white text-3xl rounded-2xl px-12 py-16 flex items-center justify-center text-center font-bold max-w-sm ">
-          Question goes here...
+        <div className="bg-blue-800 text-white text-2xl rounded-2xl px-12 py-16 flex items-center justify-center text-center font-bold max-w-sm ">
+          {questions[queNumber].question}
         </div>
 
         {/* options */}
         <div className="grid gap-3 grid-cols-1 lg:grid-cols-2 ">
-          <button className="bg-zinc-300 rounded-2xl cursor-pointer hover:bg-zinc-400/60 transition-colors font-semibold px-2 py-3">
-            Option1
-          </button>
-          <button className="bg-zinc-300 rounded-2xl cursor-pointer hover:bg-zinc-400/60 transition-colors font-semibold px-2 py-3">
-            Option2
-          </button>
-          <button className="bg-zinc-300 rounded-2xl cursor-pointer hover:bg-zinc-400/60 transition-colors font-semibold px-2 py-3">
-            Option3
-          </button>
-          <button className="bg-zinc-300 rounded-2xl cursor-pointer hover:bg-zinc-400/60 transition-colors font-semibold px-2 py-3">
-            Option4
-          </button>
+          {questions[queNumber].options.map((option) => (
+            <button
+              key={option}
+              onClick={() => handleClick(option)}
+              className="bg-zinc-300 rounded-2xl cursor-pointer hover:bg-zinc-400/60 transition-colors font-semibold px-2 py-3"
+            >
+              {option}
+            </button>
+          ))}
         </div>
 
         {/* Rules*/}
